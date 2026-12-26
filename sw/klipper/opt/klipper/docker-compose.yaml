@@ -88,7 +88,11 @@ services:
       - internal
 
   fluidd:
-    image: ghcr.io/fluidd-core/fluidd:v1.32.6
+    # NOTE: since 1.35.0 there's a regression:
+    #   [MjpegStream] error in worker TypeError: WorkerGlobalScope.fetch: https://user:password@192.168.x.y/?cacheBust=1798279063282 is an url with embedded credentials."
+    # do not bump until the bug is fixed:
+    #   https://github.com/fluidd-core/fluidd/issues/2137
+    image: ghcr.io/fluidd-core/fluidd:v1.34.0
     restart: always
     networks:
       - internal
@@ -107,7 +111,7 @@ services:
 
   # only nginx has an access to/trom the outside world - all other containers are cut off
   nginx:
-    image: nginx:1.31
+    image: nginx:1.31.11
     # read_only: true # TODO: cannot be read-only atm, due to: [emerg] 1#1: mkdir() "/var/cache/nginx/client_temp" failed (30: Read-only file system)
     restart: always
     volumes:
